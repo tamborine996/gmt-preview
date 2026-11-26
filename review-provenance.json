@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "eac269a70d9b9ee218aa903fc7d4495166d706ab",
+  "review": "dars-7pm-review-20261126",
+  "notice": {
+    "id": "dars-e-quran-7pm-notice",
+    "label": "Notice",
+    "title": "Dars-e-Quran — new start time",
+    "line": "Thursdays at 7pm, rather than after Isha.",
+    "link": null
+  },
+  "noticeStatus": "Draft appearance preview; publication dates not yet approved",
+  "productionChangePaths": [
+    "data/weekly-schedule.json",
+    "what-we-offer.html",
+    "events.html",
+    "images/programmes/dars-e-quran-7pm-20261126.jpg"
+  ],
+  "overlays": [
+    "noindex",
+    "robots disallow",
+    "omit CNAME",
+    "remove analytics tags",
+    "staging form marker",
+    "asset cache suffix",
+    "example notice data"
+  ]
+}

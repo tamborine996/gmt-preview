@@ -1,0 +1,21 @@
+{
+  "about": "Staging appearance preview only. Wording and publication dates await approval.",
+  "sets": {
+    "notices": {
+      "real": [],
+      "items": [
+        {
+          "id": "dars-e-quran-7pm-notice",
+          "label": "Notice",
+          "title": "Dars-e-Quran — new start time",
+          "line": "Thursdays at 7pm, rather than after Isha.",
+          "link": null
+        }
+      ]
+    },
+    "important": {
+      "real": [],
+      "items": []
+    }
+  }
+}
