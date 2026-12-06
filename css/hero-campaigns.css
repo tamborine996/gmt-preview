@@ -1,0 +1,320 @@
+/* Homepage lead area as a slider (staging review, 6 December 2026).
+   The welcome is the first slide and keeps its look. Current campaigns and events follow in the same frame: words on
+   the left, a picture on the right behind the diagonal (below 1024px: the picture, then the words).
+   js/hero-campaigns.js builds the extra slides from data/coming-up.json and Swiper 11.2.10 slides them. With nothing
+   current, the welcome shows alone, exactly as before. Loaded after hero-two-column.css. */
+
+/* ---------- The frame: the layout moves from the section to each slide ---------- */
+
+.hero-two-column.hero-campaigns {
+    display: block;
+    min-height: 0;
+    padding: 0;
+}
+
+/* Enough of Swiper's own layout to keep only the first slide in view if its stylesheet fails to load. */
+.hero-campaigns-swiper {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-campaigns .swiper-wrapper {
+    display: flex;
+}
+
+.hero-campaigns .swiper-slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto; /* every slide as tall as the tallest, so the page below never jumps */
+}
+
+.hero-campaigns .hero-slide {
+    position: relative; /* the picture positions against its own slide */
+    padding: 0 0 36px;
+}
+
+.hero-campaigns .hero-slide p.welcome-eyebrow {
+    margin: 0 0 12px;
+}
+
+/* A campaign title often runs to two lines; give them a little more room than the welcome's. */
+.hero-campaigns .hero-slide h2.welcome-title {
+    line-height: 1.12;
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns .hero-slide {
+        display: flex;
+        align-items: center;
+        min-height: clamp(380px, 54vh, 500px);
+        padding: 40px 0;
+    }
+
+    .hero-campaigns .hero-slide > .container {
+        width: 100%;
+    }
+
+    .hero-campaigns.is-slider .hero-slide {
+        padding-bottom: 80px; /* room for the controls */
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .hero-campaigns.is-slider .hero-slide {
+        padding-bottom: 78px;
+    }
+}
+
+/* ---------- Controls: previous, dots, next, pause ---------- */
+
+.hero-campaigns-controls {
+    position: absolute;
+    z-index: 5;
+    bottom: 24px;
+    left: calc(max(0px, (100% - var(--container-max)) / 2) + var(--space-lg));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-campaigns-controls[hidden],
+.hero-campaigns-controls button[hidden] {
+    display: none;
+}
+
+@media (max-width: 1023.98px) {
+    .hero-campaigns-controls {
+        bottom: 22px;
+        left: 50%;
+        width: min(480px, 100% - 2 * var(--space-lg));
+        transform: translateX(-50%);
+    }
+}
+
+.hero-campaigns-controls button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(8, 61, 51, 0.3);
+    border-radius: 50%;
+    background: var(--ivory);
+    color: var(--emerald-deep);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-campaigns-controls button:hover {
+    background: var(--emerald-deep);
+    border-color: var(--emerald-deep);
+    color: var(--ivory);
+}
+
+.hero-campaigns-controls button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.hero-campaigns-pause {
+    margin-left: 6px;
+}
+
+.hero-campaigns-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto !important; /* Swiper's pagination rules assume a bar laid across the slider */
+    padding: 0 4px;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    margin: 0 !important;
+    border-radius: 5px;
+    background: rgba(8, 61, 51, 0.25);
+    opacity: 1;
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 28px;
+    background: var(--emerald-deep);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- Poster slides: the poster shown whole, on a blurred, darkened copy of itself ---------- */
+
+.hero-visual--poster .hero-photo-frame {
+    background: var(--emerald-deep);
+}
+
+.hero-photo .hero-visual-backdrop {
+    position: absolute;
+    inset: 0;
+    object-position: center;
+    transform: scale(1.15);
+    filter: blur(18px) brightness(0.45) saturate(1.1);
+}
+
+.hero-photo .hero-visual-poster {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    object-fit: contain;
+    object-position: center;
+    padding: 20px;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 1024px) {
+    .hero-photo .hero-visual-poster {
+        padding: 28px 28px 28px calc(var(--hero-slant) + 28px); /* clear of the diagonal */
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .hero-slide--poster .hero-photo {
+        height: clamp(230px, 62vw, 400px); /* a little taller than the welcome's photograph, so the poster shows better */
+    }
+
+    .hero-photo .hero-visual-poster {
+        padding: 14px 14px calc(var(--hero-slant-m) + 14px);
+    }
+}
+
+/* ---------- The Gift Aid slide: the £5 and £1.25 picture from the masjid's TV ---------- */
+
+.hero-visual--giftaid .hero-photo-frame {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 75% 25%, rgba(196, 169, 98, 0.22), transparent 55%),
+        var(--emerald-deep);
+}
+
+.ga-visual {
+    display: grid;
+    gap: 10px;
+    width: min(440px, 82%);
+    color: var(--ivory);
+}
+
+@media (min-width: 1024px) {
+    .ga-visual {
+        margin-left: calc(var(--hero-slant) * 0.6);
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .hero-visual--giftaid .hero-photo-frame {
+        padding-bottom: var(--hero-slant-m);
+    }
+}
+
+.ga-visual-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.ga-visual-kicker::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* Drawn to scale: the £1.25 is a quarter of the £5. */
+.ga-visual-bar,
+.ga-visual-labels {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 8px;
+}
+
+.ga-visual-bar {
+    height: clamp(64px, 8vw, 100px);
+}
+
+.ga-visual-gift,
+.ga-visual-aid {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    color: var(--emerald-deep);
+}
+
+.ga-visual-gift {
+    background: var(--ivory);
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+}
+
+.ga-visual-aid {
+    background: var(--gold);
+    font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+}
+
+.ga-visual-labels {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 254, 249, 0.8);
+}
+
+.ga-visual-labels span:last-child {
+    justify-self: end;
+    white-space: nowrap;
+    color: var(--gold);
+}
+
+.ga-visual-total {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.ga-visual-total b {
+    font-weight: 400;
+    color: var(--gold);
+}
+
+/* The gold part arrives as the slide comes in, as it does on the TV. */
+.hero-campaigns.is-slider .ga-visual-aid {
+    opacity: 0;
+    transform: translateX(48px);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, opacity 0.5s ease 0.4s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .ga-visual-aid {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-campaigns.is-slider .ga-visual-aid {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .hero-campaigns-controls button,
+    .hero-campaigns-dots .swiper-pagination-bullet {
+        transition: none;
+    }
+}

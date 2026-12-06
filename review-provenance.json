@@ -1,11 +1,14 @@
 {
-  "purpose": "Gift Aid drive before Ramadan: front-page pointers to the Gift Aid page, and its opening line, for review",
+  "purpose": "Gift Aid drive before Ramadan: the homepage lead area as a slider (welcome first, then campaigns and events), the Gift Aid button under Donate, and the Gift Aid page's opening line, for review",
   "productionBase": "2309413577edbe45e2117ff2057e324d711843a3",
   "previousStaging": "9f9a99d224868053178b7142e0fe457d997d2bdb",
   "productionChanges": [],
   "proposedChanges": [
     "index.html",
     "css/home-donate.css",
+    "css/hero-campaigns.css",
+    "js/hero-campaigns.js",
+    "js/coming-up.js",
     "data/coming-up.json",
     "giftaid.html"
   ],
