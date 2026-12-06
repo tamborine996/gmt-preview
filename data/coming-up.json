@@ -24,6 +24,16 @@
       "hide_from": "2026-12-14"
     },
     {
+      "id": "gift-aid-drive-ramadan-2027",
+      "label": "Help needed",
+      "title": "Gift Aid drive before Ramadan",
+      "line": "UK taxpayers: add 25% to your gifts",
+      "link": "giftaid.html",
+      "link_label": "Sign up",
+      "show_from": "2026-12-06",
+      "hide_from": "2027-02-09"
+    },
+    {
       "id": "monthly-gyarwee-2026-11",
       "label": "Coming up",
       "kind": "Event",

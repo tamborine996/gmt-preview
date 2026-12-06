@@ -1,11 +1,15 @@
 {
-  "purpose": "13 December 2026 Monthly Gyarwee staging review",
-  "productionBase": "dcaf8dc0525e90be923188ea3a28fee6203bc12a",
-  "previousStaging": "d0fac5afe03686b4e92c6780ba8c3a0318828703",
-  "productionChanges": [
+  "purpose": "Gift Aid drive before Ramadan: front-page pointers to the Gift Aid page, and its opening line, for review",
+  "productionBase": "2309413577edbe45e2117ff2057e324d711843a3",
+  "previousStaging": "9f9a99d224868053178b7142e0fe457d997d2bdb",
+  "productionChanges": [],
+  "proposedChanges": [
+    "index.html",
+    "css/home-donate.css",
     "data/coming-up.json",
-    "images/coming-up/monthly-gyarwee-2026-12.jpg"
+    "giftaid.html"
   ],
+  "proposedChangesNote": "Staging only. Not in production and not in the canonical sources; apply there only on approval.",
   "stagingOnly": [
     "CNAME omitted",
     "robots noindex",
