@@ -1,27 +1,42 @@
 {
-  "sourceCommit": "eac269a70d9b9ee218aa903fc7d4495166d706ab",
-  "review": "dars-7pm-review-20261126",
-  "notice": {
-    "id": "dars-e-quran-7pm-notice",
-    "label": "Notice",
-    "title": "Dars-e-Quran — new start time",
-    "line": "Thursdays at 7pm, rather than after Isha.",
-    "link": null
-  },
-  "noticeStatus": "Draft appearance preview; publication dates not yet approved",
-  "productionChangePaths": [
-    "data/weekly-schedule.json",
-    "what-we-offer.html",
-    "events.html",
-    "images/programmes/dars-e-quran-7pm-20261126.jpg"
+  "purpose": "13 December 2026 Monthly Gyarwee staging review",
+  "productionBase": "dcaf8dc0525e90be923188ea3a28fee6203bc12a",
+  "previousStaging": "d0fac5afe03686b4e92c6780ba8c3a0318828703",
+  "productionChanges": [
+    "data/coming-up.json",
+    "images/coming-up/monthly-gyarwee-2026-12.jpg"
   ],
-  "overlays": [
-    "noindex",
-    "robots disallow",
-    "omit CNAME",
-    "remove analytics tags",
-    "staging form marker",
-    "asset cache suffix",
-    "example notice data"
+  "stagingOnly": [
+    "CNAME omitted",
+    "robots noindex",
+    "analytics removed",
+    "forms disabled",
+    "existing examples retained"
+  ],
+  "htmlOverlays": [
+    "about.html",
+    "april-2026-calendar.html",
+    "coming-up.html",
+    "contact.html",
+    "course-enrol.html",
+    "course.html",
+    "courses.html",
+    "events.html",
+    "february-2026-calendar.html",
+    "giftaid.html",
+    "icon-preview.html",
+    "index.html",
+    "january-2026-calendar.html",
+    "june-2026-calendar.html",
+    "march-2026-calendar.html",
+    "may-2026-calendar.html",
+    "media.html",
+    "news-preview-list.html",
+    "news.html",
+    "nikah-certificate.html",
+    "prayer-times.html",
+    "privacy.html",
+    "resources.html",
+    "what-we-offer.html"
   ]
 }

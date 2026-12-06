@@ -1,0 +1,46 @@
+/* Gift Aid page (giftaid.html). Its form reuses the enrolment form's styles (css/enrol-form.css and css/enrol-page.css,
+   scoped to .enrol); this file adds only the page's own parts.
+   Built from finance/sumup/giftaid-page/page (outside this repository). Do not edit here: change the source and build again. */
+
+/* The page has no prayer banner, so it starts below the fixed site header. */
+.ga-page { margin-top: var(--header-height); }
+
+.enrol .body-grid { padding-block: 32px 56px; }
+.enrol .ga-points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 7px; color: var(--slate); }
+.enrol .ga-note { font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
+.enrol .ga-points li { position: relative; padding-left: 20px; }
+.enrol .ga-points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--gold); }
+
+.enrol .ga-postcode .input { max-width: 11em; text-transform: uppercase; }
+
+/* The declaration is read closely, so it uses the text face, not the display face. */
+.enrol .tick.commit.ga-declaration .tick-title { font: 600 1.06rem/1.42 var(--font-text); letter-spacing: 0; color: var(--emerald-deep); }
+.enrol .ga-declaration .tick-sub { margin-top: 10px; font-size: .97rem; line-height: 1.46; color: var(--ink); }
+.enrol #field-declare { display: grid; gap: 8px; }
+.enrol #field-declare.has-error .tick.commit { border-color: var(--danger); }
+
+.enrol .ga-usual { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--gold-pale); border-top: 2px solid var(--gold); }
+.enrol .ga-usual svg { width: 38px; height: 38px; flex: none; fill: none; stroke: var(--gold-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.enrol .ga-usual strong { display: block; color: var(--emerald-deep); line-height: 1.35; }
+.enrol .ga-usual span { display: block; margin-top: 3px; font-size: .95rem; color: var(--ink-2); }
+
+.enrol .ga-amount { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); font-weight: 600; }
+.enrol .ga-amount .v { font: 600 2.1rem/1 var(--font-display); color: var(--emerald-deep); }
+
+.enrol .finish { display: grid; gap: 14px; }
+.enrol .btn:disabled { cursor: not-allowed; }
+/* Shown when the service can't be reached or refuses the details. */
+.enrol .ga-alert { padding: 12px 14px; border: 1.5px solid var(--danger); background: var(--danger-pale); color: var(--danger); font-weight: 600; }
+.enrol .ga-alert:focus { outline: 0; box-shadow: 0 0 0 4px var(--gold-ring); }
+.enrol .ga-secure { display: flex; gap: 8px; align-items: flex-start; font-size: .94rem; line-height: 1.4; color: var(--ink-2); }
+.enrol .ga-secure svg { width: 17px; height: 17px; flex: none; margin-top: 2px; fill: none; stroke: var(--emerald); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.enrol .ga-privacy { font-size: .94rem; line-height: 1.4; color: var(--ink-2); }
+.enrol .ga-privacy a { color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* After the donor comes back from SumUp: checking, not yet paid, or done. */
+.enrol .ga-state { display: grid; gap: 14px; max-width: 640px; padding-block: 8px 24px; }
+.enrol .ga-state:focus, .enrol .done:focus { outline: 0; }
+.enrol .ga-actions { display: grid; gap: 10px; margin-top: 6px; }
+.enrol .ga-link { padding: 0; border: 0; background: none; color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enrol .done { padding-block: 8px 40px; }
