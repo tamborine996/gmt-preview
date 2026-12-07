@@ -35,9 +35,9 @@
         "kind": "giftaid",
         "order": 1,
         "eyebrow": "Gift Aid drive before Ramadan",
-        "title": "Every £5 you give becomes £6.25",
+        "title": "Send tax you’ve already paid to the masjid",
         "meta": "",
-        "text": "UK taxpayers: sign up once with a £1 gift from the card or phone you give with. No extra cost to you: HMRC uses the tax you’ve already paid.",
+        "text": "For every £1 you give, HMRC passes 25p of the tax you’ve already paid to the masjid. It costs you nothing extra. UK taxpayers: sign up once with a £1 gift from the card or phone you give with.",
         "button": { "label": "Sign up for Gift Aid", "url": "giftaid.html" }
       },
       "show_from": "2026-12-06",
