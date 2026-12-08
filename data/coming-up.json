@@ -32,13 +32,15 @@
       "link": "giftaid.html",
       "link_label": "Sign up",
       "slide": {
-        "kind": "giftaid",
+        "kind": "giftaidtick",
         "order": 1,
-        "eyebrow": "Gift Aid · for UK taxpayers",
-        "title": "Your past gifts can count too",
+        "eyebrow": "Gift Aid",
+        "title": "UK taxpayer? Boost your donations by 25%",
         "meta": "",
-        "text": "Given by card or phone at the masjid? Sign up once, and HMRC adds 25p to every £1 you give, going back up to four years, out of tax you’ve already paid. It costs you nothing extra.",
-        "button": { "label": "Sign up for Gift Aid", "url": "giftaid.html" }
+        "text": "The extra comes from tax you’ve already paid, so there’s no extra cost to you. No extra work or admin: one tick covers your past donations (up to four years) and the future.",
+        "button": false,
+        "cta": { "label": "Sign up for Gift Aid", "url": "giftaid.html" },
+        "note": "Start with a £1 gift from the card you give with. It lets us capture all your donations on that card automatically."
       },
       "show_from": "2026-12-06",
       "hide_from": "2027-02-09"

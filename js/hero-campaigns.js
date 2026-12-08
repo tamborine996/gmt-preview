@@ -7,7 +7,9 @@
 
    A slide's fields, all optional:
      kind     "poster" (the item's poster, shown whole), "giftaid" (the £5 and £1.25 picture from the masjid's TV) or
-              "envelope" (an envelope from HMRC, holding tax you've already paid, to Ghousia Masjid).
+              "envelope" (an envelope from HMRC, holding tax you've already paid, to Ghousia Masjid) or "giftaidtick"
+              (tick Gift Aid and the gold £1.25 joins the £5, with the sign-up button in the picture: "cta" { "label", "url" }
+              and "note", the line under the button; give it "button": false so the words carry no second button).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
      order    lower comes first (default 50).
      eyebrow  the small line above the title (default: the item's label, "Coming up").
@@ -31,6 +33,24 @@
     const PLAY_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 
     function picture(item, kind) {
+        if (kind === 'giftaidtick') {
+            const s = item.slide || {};
+            const cta = s.cta || { label: 'Sign up for Gift Aid', url: 'giftaid.html' };
+            return `
+                        <figure class="hero-photo hero-visual hero-visual--tick">
+                            <div class="hero-photo-frame">
+                                <div class="gtk">
+                                    <p class="gtk-kicker">One tick can unlock thousands</p>
+                                    <p class="gtk-tick"><span class="gtk-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Gift Aid</span></p>
+                                    <p class="visually-hidden">With Gift Aid, every £5 donation becomes £6.25: the extra £1.25 comes from tax you’ve already paid.</p>
+                                    <div class="gtk-bar" aria-hidden="true"><span class="gtk-gift">£5</span><span class="gtk-aid">£1.25</span></div>
+                                    <div class="gtk-labels" aria-hidden="true"><span>your donation</span><span>from tax you’ve already paid</span></div>
+                                    <a class="gtk-button" href="${escape(cta.url)}">${escape(cta.label)}</a>
+                                    ${s.note ? `<p class="gtk-note">${escape(s.note)}</p>` : ''}
+                                </div>
+                            </div>
+                        </figure>`;
+        }
         if (kind === 'envelope') {
             // Decorative: the words beside it say the same.
             return `
@@ -72,12 +92,12 @@
     function slideHtml(item) {
         const s = item.slide || {};
         const kind = s.kind || (item.poster && item.poster.url ? 'poster' : '');
-        if (!['poster', 'giftaid', 'envelope'].includes(kind)) return '';
+        if (!['poster', 'giftaid', 'envelope', 'giftaidtick'].includes(kind)) return '';
         const eyebrow = s.eyebrow ?? (item.label || 'Coming up');
         const title = s.title ?? item.title;
         const meta = s.meta ?? (item.line || item.when || '');
         const text = s.text ?? [item.place ? `${item.place}.` : '', (item.text || [])[0] || ''].filter(Boolean).join(' ');
-        const button = s.button
+        const button = s.button === false ? null : s.button
             || (item.postUrl ? { label: 'See details', url: item.postUrl } : null)
             || (item.link ? { label: item.link_label || 'Find out more', url: item.link } : null);
         return `

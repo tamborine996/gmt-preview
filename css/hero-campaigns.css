@@ -478,3 +478,119 @@
     white-space: normal;
     text-align: right;
 }
+
+/* ---------- The Gift Aid tick slide (8 December 2026) ----------
+   The graphic from the top of the Gift Aid page, with its sign-up button, on the deep green. Each time the slide comes
+   round, the box ticks and then the gold £1.25 joins the £5; it resets only once the slide has gone. */
+
+.hero-visual--tick .hero-photo-frame {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 75% 25%, rgba(196, 169, 98, 0.22), transparent 55%),
+        var(--emerald-deep);
+}
+
+.hero-visual--tick .gtk {
+    width: min(420px, 86%);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+    .hero-visual--tick .gtk {
+        margin-left: calc(var(--hero-slant) * 0.6); /* clear of the diagonal */
+    }
+}
+
+@media (max-width: 1023.98px) {
+    /* The graphic sets the picture's height on phones, so its button is never cut off. */
+    .hero-slide--giftaidtick .hero-photo {
+        height: auto;
+    }
+
+    .hero-slide--giftaidtick .hero-photo-frame {
+        position: relative;
+        padding: 28px var(--space-lg) calc(var(--hero-slant-m) + 24px);
+    }
+
+    .hero-visual--tick .gtk {
+        width: min(440px, 100%);
+        margin: 0 auto;
+    }
+}
+
+/* The Gift Aid tick graphic: tick Gift Aid, and the gold £1.25 joins the £5; the button to sign up is part of it. */
+.gtk { display: grid; gap: 12px; padding: clamp(20px, 6%, 30px); background: radial-gradient(circle at 85% 12%, rgba(196, 169, 98, 0.24), transparent 55%), var(--emerald-deep); color: var(--ivory); box-shadow: 0 22px 40px -26px rgba(8, 61, 51, 0.6); }
+.gtk-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; line-height: 1.2; text-transform: uppercase; color: var(--gold); }
+.gtk-kicker::before { content: ""; width: 28px; height: 2px; flex: none; background: var(--gold); }
+.gtk-tick { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font: 400 1.5rem/1.1 var(--font-display); color: var(--ivory); }
+.gtk-box { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 2px solid var(--gold); background: var(--gold); }
+.gtk-box svg { width: 22px; height: 22px; fill: none; stroke: var(--emerald-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 0; }
+.gtk-bar { display: grid; grid-template-columns: 4fr 1fr; gap: 8px; height: clamp(60px, 16vw, 84px); }
+.gtk-gift, .gtk-aid { display: grid; place-items: center; font-family: var(--font-display); color: var(--emerald-deep); }
+.gtk-gift { background: var(--ivory); font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
+.gtk-aid { background: var(--gold); font-size: clamp(0.9rem, 3.4vw, 1.15rem); }
+.gtk-labels { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-body); font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: rgba(255, 254, 249, 0.82); }
+.gtk-labels span:last-child { text-align: right; color: var(--gold); }
+.gtk-button { display: flex; align-items: center; justify-content: center; margin-top: 6px; padding: 0.95rem 1.4rem; background: var(--gold); color: var(--emerald-deep); font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: background 0.2s ease; }
+.gtk-button:hover { background: var(--gold-bright); color: var(--emerald-deep); text-decoration: none; }
+.gtk-button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.gtk-note { margin: 0; font-family: var(--font-body); font-size: 0.88rem; line-height: 1.4; color: rgba(255, 254, 249, 0.85); }
+
+.hero-campaigns.is-slider .hero-visual--tick .gtk-box {
+    background: transparent;
+    border-color: var(--ivory);
+    transition: background 0s 0.8s, border-color 0s 0.8s;
+}
+
+.hero-campaigns.is-slider .hero-visual--tick .gtk-box svg {
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0s 0.8s;
+}
+
+.hero-campaigns.is-slider .hero-visual--tick .gtk-aid {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0s 0.8s, transform 0s 0.8s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box {
+    background: var(--gold);
+    border-color: var(--gold);
+    transition: background 0.3s ease 0.5s, border-color 0.3s ease 0.5s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box svg {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.4s ease 0.7s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-aid {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease 1.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-campaigns.is-slider .hero-visual--tick .gtk-box,
+    .hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box {
+        background: var(--gold);
+        border-color: var(--gold);
+        transition: none;
+    }
+
+    .hero-campaigns.is-slider .hero-visual--tick .gtk-box svg,
+    .hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box svg {
+        stroke-dashoffset: 0;
+        transition: none;
+    }
+
+    .hero-campaigns.is-slider .hero-visual--tick .gtk-aid,
+    .hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-aid {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
