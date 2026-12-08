@@ -2,7 +2,7 @@
    The welcome is always the first slide, as before. After it come the campaigns and events in data/coming-up.json
    that carry a "slide" (js/coming-up.js hands them over, and keeps them out of the gold strip), in their "order".
    Swiper 11.2.10 does the sliding. With nothing current, without Swiper or without JavaScript, the welcome shows alone.
-   It moves on every 7 seconds and pauses on hover, on keyboard focus and with the pause button. It never moves by
+   It moves on every 10 seconds and pauses on hover, on keyboard focus and with the pause button. It never moves by
    itself for anyone who has asked their device for less motion.
 
    A slide's fields, all optional:
@@ -26,7 +26,7 @@
     const wrapper = section.querySelector('.swiper-wrapper');
     const controls = section.querySelector('.hero-campaigns-controls');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DELAY = 7000;
+    const DELAY = 10000;
 
     const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     const PAUSE_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
@@ -151,6 +151,13 @@
             },
         });
         window.heroCampaigns = swiper; // for checks in the browser
+        // The current slide's line fills while it shows (--hc-progress, 0 to 1); full when nothing is moving.
+        const progress = value => section.style.setProperty('--hc-progress', String(value));
+        if (!reduced) {
+            swiper.on('autoplayTimeLeft', (s, timeLeft, left) => progress(Math.min(1, Math.max(0, 1 - left))));
+            swiper.on('slideChange', () => progress(swiper.autoplay.running && !swiper.autoplay.paused ? 0 : 1));
+            swiper.on('autoplayStop', () => progress(1));
+        }
 
         if (reduced) {
             pauseButton.hidden = true; // nothing moves by itself, so there is nothing to pause

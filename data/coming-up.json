@@ -37,7 +37,7 @@
         "eyebrow": "Gift Aid",
         "title": "UK taxpayer? Boost your donations by 25%",
         "meta": "",
-        "text": "The extra comes from tax you’ve already paid, so there’s no extra cost to you. No extra work or admin: one tick covers your past donations (up to four years) and the future.",
+        "text": "The extra comes from tax you’ve already paid, so there’s no extra cost to you. No extra admin: one tick covers your past donations (up to four years) and the future.",
         "button": false,
         "cta": { "label": "Sign up for Gift Aid", "url": "giftaid.html" },
         "note": "Start with a £1 gift from the card you give with. It lets us capture all your donations on that card automatically."

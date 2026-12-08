@@ -594,3 +594,106 @@
         transition: none;
     }
 }
+
+/* ---------- Controls at the top (8 December 2026) ----------
+   Small dots; the current slide is a longer line that fills while it shows. Quiet arrows either side, then pause.
+   Top left: over the cream on laptops; on a small dark pill over the picture on phones. */
+
+.hero-campaigns.is-slider .hero-slide {
+    padding-bottom: 36px; /* no room needed below any more */
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns.is-slider .hero-slide {
+        padding-bottom: 40px;
+    }
+}
+
+.hero-campaigns-controls {
+    top: 14px;
+    bottom: auto;
+    gap: 2px;
+    margin-left: -8px; /* the first arrow's chevron lines up with the words */
+}
+
+.hero-campaigns-controls button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: rgba(8, 61, 51, 0.5);
+}
+
+.hero-campaigns-controls button:hover {
+    background: rgba(8, 61, 51, 0.08);
+    color: var(--emerald-deep);
+}
+
+.hero-campaigns-pause {
+    margin-left: 4px;
+}
+
+.hero-campaigns-dots {
+    gap: 6px;
+    padding: 0 2px;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet {
+    position: relative;
+    overflow: hidden;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(8, 61, 51, 0.22);
+    transition: width 0.4s ease;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 40px;
+    background: rgba(8, 61, 51, 0.18);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--hc-progress, 1) * 100%);
+    border-radius: inherit;
+    background: var(--emerald-deep);
+}
+
+@media (max-width: 1023.98px) {
+    .hero-campaigns-controls {
+        top: 10px;
+        left: 12px;
+        width: auto;
+        margin-left: 0;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: rgba(8, 61, 51, 0.45);
+        transform: none;
+    }
+
+    .hero-campaigns-controls button {
+        width: 28px;
+        height: 28px;
+        color: rgba(255, 254, 249, 0.85);
+    }
+
+    .hero-campaigns-controls button:hover {
+        background: rgba(255, 254, 249, 0.12);
+        color: var(--ivory);
+    }
+
+    .hero-campaigns-dots .swiper-pagination-bullet {
+        background: rgba(255, 254, 249, 0.45);
+    }
+
+    .hero-campaigns-dots .swiper-pagination-bullet-active {
+        background: rgba(255, 254, 249, 0.35);
+    }
+
+    .hero-campaigns-dots .swiper-pagination-bullet-active::after {
+        background: var(--ivory);
+    }
+}
