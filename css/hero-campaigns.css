@@ -662,38 +662,17 @@
     background: var(--emerald-deep);
 }
 
+/* Phones: a slim cream band above the pictures holds the controls, so they never cover a photograph or poster. */
 @media (max-width: 1023.98px) {
+    .hero-campaigns.is-slider {
+        padding-top: 44px;
+    }
+
     .hero-campaigns-controls {
-        top: 10px;
-        left: 12px;
+        top: 7px;
+        left: 50%;
         width: auto;
         margin-left: 0;
-        padding: 0 4px;
-        border-radius: 999px;
-        background: rgba(8, 61, 51, 0.45);
-        transform: none;
-    }
-
-    .hero-campaigns-controls button {
-        width: 28px;
-        height: 28px;
-        color: rgba(255, 254, 249, 0.85);
-    }
-
-    .hero-campaigns-controls button:hover {
-        background: rgba(255, 254, 249, 0.12);
-        color: var(--ivory);
-    }
-
-    .hero-campaigns-dots .swiper-pagination-bullet {
-        background: rgba(255, 254, 249, 0.45);
-    }
-
-    .hero-campaigns-dots .swiper-pagination-bullet-active {
-        background: rgba(255, 254, 249, 0.35);
-    }
-
-    .hero-campaigns-dots .swiper-pagination-bullet-active::after {
-        background: var(--ivory);
+        transform: translateX(-50%);
     }
 }
