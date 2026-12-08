@@ -682,12 +682,12 @@
    way: every slide the same length (js/hero-campaigns.js), the controls on the picture, and one strong band at the
    top of the page (the prayer banner) with calm slides under it. */
 
-/* The Gift Aid tick slide on a light sage panel: deep green words, gold only on the tick and the £1.25. Gold words on
-   the light panel use a darker gold ink, for contrast. */
+/* The Gift Aid tick slide on a light ivory panel (Qasim chose ivory over sage, 8 Dec 2026): deep green words, gold
+   only on the tick and the £1.25. Gold words on the light panel use a darker gold ink, for contrast. */
 .hero-visual--tick .hero-photo-frame {
     background:
-        radial-gradient(circle at 82% 16%, rgba(196, 169, 98, 0.16), transparent 58%),
-        #E5EDE6;
+        radial-gradient(circle at 82% 16%, rgba(196, 169, 98, 0.14), transparent 58%),
+        #F1EADB;
 }
 
 .hero-visual--tick .gtk-kicker {
