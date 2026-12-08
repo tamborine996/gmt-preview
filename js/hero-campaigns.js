@@ -12,6 +12,7 @@
               and "note", the line under the button; give it "button": false so the words carry no second button).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
      order    lower comes first (default 50).
+     delay    how long the slide stays, in milliseconds (default 10 seconds). The welcome's own time is set in index.html.
      eyebrow  the small line above the title (default: the item's label, "Coming up").
      title    (default: the item's title).
      meta     the line under the title (default: the item's line, or its when). "" for none.
@@ -101,7 +102,7 @@
             || (item.postUrl ? { label: 'See details', url: item.postUrl } : null)
             || (item.link ? { label: item.link_label || 'Find out more', url: item.link } : null);
         return `
-                <div class="swiper-slide hero-slide hero-slide--${kind}" data-id="${escape(item.id)}">
+                <div class="swiper-slide hero-slide hero-slide--${kind}" data-id="${escape(item.id)}"${Number.isFinite(s.delay) ? ` data-swiper-autoplay="${s.delay}"` : ''}>
                     <div class="container">
                         <div class="hero-grid">
                             <div class="hero-welcome">

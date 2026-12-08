@@ -20,7 +20,6 @@
         "url": "images/coming-up/monthly-gyarwee-2026-12.jpg",
         "alt": "Monthly Gyarwee Shareef: The Greatest After the Prophets. Sunday 13 December 2026, 5pm, GMT Ghousia Masjid, 56 Camrose Street, SE2 0JA. Hosted by Mawlana Muhammad Irfan Naqshbandi; guest of honour Mawlana Janaid Raja. The legacy, virtues and excellence of Sayyiduna Abu Bakr Al-Siddiq رضي الله عنه."
       },
-      "slide": { "order": 2 },
       "show_from": "2026-12-06",
       "hide_from": "2026-12-14"
     },
@@ -34,6 +33,7 @@
       "slide": {
         "kind": "giftaidtick",
         "order": 1,
+        "delay": 10000,
         "eyebrow": "Gift Aid",
         "title": "UK taxpayer? Boost your donations by 25%",
         "meta": "",
