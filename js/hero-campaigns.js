@@ -53,7 +53,7 @@
                                 <div class="ga-visual">
                                     <p class="ga-visual-kicker">Gift Aid</p>
                                     <div class="ga-visual-bar"><span class="ga-visual-gift">£5</span><span class="ga-visual-aid">£1.25</span></div>
-                                    <div class="ga-visual-labels"><span>from you</span><span>from HMRC</span></div>
+                                    <div class="ga-visual-labels"><span>your gift</span><span>from tax you’ve already paid</span></div>
                                     <p class="ga-visual-total">= <b>£6.25</b> for the masjid</p>
                                 </div>
                             </div>

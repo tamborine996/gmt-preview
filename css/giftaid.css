@@ -45,39 +45,34 @@
 .enrol .ga-link { padding: 0; border: 0; background: none; color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .enrol .done { padding-block: 8px 40px; }
 
-/* ---------- The top of the page: "If you pay UK tax" beside an envelope from HMRC to the masjid (staging, 8 Dec 2026) ----------
-   Phones: the heading, the envelope, then the words. From 960px: the words on the left, the envelope on the right. */
-.enrol .ga-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "envelope" "body"; gap: 1.5rem; }
+/* ---------- The top of the page: "Already given by card or phone?" beside the £5 picture (staging, 8 Dec 2026) ----------
+   Phones: the heading, the picture, then the words. From 960px: the words on the left, the picture on the right. */
+.enrol .ga-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "body"; gap: 1.5rem; }
 .enrol .ga-top-head { grid-area: head; }
-.enrol .ga-envelope { grid-area: envelope; }
+.enrol .ga-sum { grid-area: sum; margin: 0; }
 .enrol .ga-top-body { grid-area: body; }
 .enrol .ga-top h1 { font-size: clamp(2.2rem, 8.4vw, 3.3rem); line-height: 1.06; }
-.enrol .ga-top h1 span { text-wrap: balance; }
+.enrol .ga-top h1 span { display: block; text-wrap: balance; }
+.enrol .ga-top h1 .ga-top-q { margin-bottom: 0.4em; font-size: 0.52em; line-height: 1.25; color: var(--emerald); }
 .enrol .ga-top .hero-line { margin-top: 0; }
 .enrol .ga-top .ga-points li:first-child { font-weight: 600; color: var(--emerald-deep); }
 @media (min-width: 960px) {
-  .enrol .ga-top { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); grid-template-areas: "head envelope" "body envelope"; column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 1rem; align-items: center; }
+  .enrol .ga-top { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-areas: "head sum" "body sum"; column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 1rem; align-items: center; }
   .enrol .ga-top-head { align-self: end; }
   .enrol .ga-top-body { align-self: start; }
 }
 
-/* The envelope: ivory paper, a faint flap, a 25p stamp, who it is from and who it is to. */
-.ga-envelope { --env-gold: #8A6510; margin: 0; }
-.ga-env { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ivory); border: 1px solid rgba(196, 169, 98, 0.6); box-shadow: 0 22px 40px -26px rgba(8, 61, 51, 0.6); container-type: inline-size; }
-.ga-env-flap { position: absolute; inset: 0 0 auto; width: 100%; height: 58%; }
-.ga-env-flap path { fill: none; stroke: rgba(196, 169, 98, 0.5); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.ga-env-label { font-size: max(0.66rem, 2.6cqi); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--slate); }
-/* The sender's corner sits over the flap line. */
-.ga-env-from { position: absolute; top: 7%; left: 6%; display: grid; justify-items: start; gap: 0.15em; padding: 0.2em 0.6em 0.3em 0; background: var(--ivory); }
-.ga-env-sender { font: 400 max(1.1rem, 5.6cqi)/1.05 var(--font-display); color: var(--emerald-deep); }
-.ga-env-contents { font-size: max(0.72rem, 3.1cqi); line-height: 1.3; color: var(--slate); }
-.ga-env-stamp { position: absolute; top: 7%; right: 6%; width: 19%; aspect-ratio: 4 / 5; display: grid; place-content: center; justify-items: center; gap: 0.15em; background: var(--emerald-deep); color: var(--gold); outline: 3px dotted var(--ivory); outline-offset: -6px; }
-.ga-env-stamp-value { font: 400 max(1.2rem, 6.4cqi)/1 var(--font-display); }
-.ga-env-stamp-note { font-size: max(0.62rem, 2.6cqi); letter-spacing: 0.08em; color: rgba(255, 254, 249, 0.85); }
-.ga-env-address { position: absolute; left: 30%; right: 6%; bottom: 13%; display: grid; justify-items: start; gap: 0.2em; }
-/* The masjid's name, written in once. */
-.ga-env-new { font: italic 400 max(1.6rem, 8.4cqi)/1.05 var(--font-display); color: var(--env-gold); animation: ga-env-write 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both; }
-@keyframes ga-env-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* The picture: the £5 gift and the £1.25 from tax you've already paid, to scale, on the deep green (as on the masjid's TV). */
+.ga-sum-card { display: grid; gap: 12px; padding: clamp(20px, 6%, 32px); background: radial-gradient(circle at 80% 15%, rgba(196, 169, 98, 0.22), transparent 55%), var(--emerald-deep); color: var(--ivory); box-shadow: 0 22px 40px -26px rgba(8, 61, 51, 0.6); }
+.ga-sum-title { margin: 0 0 4px; font: 400 clamp(1.45rem, 5.6vw, 1.9rem)/1.15 var(--font-display); color: var(--ivory); text-wrap: balance; }
+.ga-sum-title b { font-weight: 400; color: var(--gold); }
+.ga-sum-bar { display: grid; grid-template-columns: 4fr 1fr; gap: 8px; height: clamp(64px, 18vw, 92px); }
+.ga-sum-gift, .ga-sum-aid { display: grid; place-items: center; font-family: var(--font-display); color: var(--emerald-deep); }
+.ga-sum-gift { background: var(--ivory); font-size: clamp(2rem, 8vw, 2.8rem); }
+.ga-sum-aid { background: var(--gold); font-size: clamp(0.95rem, 3.6vw, 1.2rem); animation: ga-sum-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+.ga-sum-labels { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.92rem; font-weight: 600; line-height: 1.3; color: rgba(255, 254, 249, 0.82); }
+.ga-sum-labels span:last-child { text-align: right; color: var(--gold); }
+@keyframes ga-sum-in { from { opacity: 0; transform: translateX(40px); } }
 @media (prefers-reduced-motion: reduce) {
-  .ga-env-new { animation: none; }
+  .ga-sum-aid { animation: none; }
 }

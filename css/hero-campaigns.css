@@ -465,3 +465,16 @@
         transition: none;
     }
 }
+
+/* The £5 picture's labels on one line (8 December 2026): "your gift" on the left, "from tax you've already paid" on the right. */
+.ga-visual-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.ga-visual-labels span:last-child {
+    white-space: normal;
+    text-align: right;
+}
