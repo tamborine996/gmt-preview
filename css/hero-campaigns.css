@@ -738,8 +738,29 @@
     .hero-slide--giftaidtick .hero-photo-frame {
         height: 100%; /* the panel fills its picture, so only the thin gold edge shows, as under the photo */
         box-sizing: border-box;
-        align-content: start; /* the graphic sits at the top, clear of the controls in the corner */
+        align-content: center; /* tablets: the graphic in the middle of the taller panel */
         padding: 18px var(--space-lg) calc(var(--hero-slant-m) + 12px);
+    }
+
+    /* No band above the slides: the controls sit on the picture (see below), in its bottom-right corner above the
+       diagonal, where they cover no sign or words. */
+    .hero-campaigns.is-slider {
+        padding-top: 0;
+    }
+
+    .hero-campaigns-controls {
+        top: calc(clamp(210px, 56vw, 380px) - 56px);
+        right: 12px;
+        left: auto;
+        width: auto;
+        transform: none;
+    }
+}
+
+/* Phones: a smaller graphic, at the top of its panel, clear of the controls in the corner. */
+@media (max-width: 599.98px) {
+    .hero-slide--giftaidtick .hero-photo-frame {
+        align-content: start;
     }
 
     .hero-visual--tick .gtk {
@@ -777,53 +798,53 @@
     .hero-visual--tick .gtk-labels {
         font-size: 0.78rem;
     }
+}
 
-    /* No band above the slides: the controls are a small dark pill in the picture's bottom-right corner, above the
-       diagonal, where they cover no sign or words. */
-    .hero-campaigns.is-slider {
-        padding-top: 0;
-    }
+/* The controls, the same on every screen: a small dark pill on the picture. Laptops: the picture's bottom-right
+   corner, so the words keep the whole left column. */
+.hero-campaigns-controls {
+    gap: 0;
+    margin-left: 0;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: rgba(8, 61, 51, 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
 
+.hero-campaigns-controls button {
+    width: 28px;
+    height: 28px;
+    color: rgba(255, 254, 249, 0.88);
+}
+
+.hero-campaigns-controls button:hover {
+    background: rgba(255, 254, 249, 0.14);
+    color: var(--ivory);
+}
+
+.hero-campaigns-pause {
+    margin-left: 0;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet {
+    background: rgba(255, 254, 249, 0.45);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 28px;
+    background: rgba(255, 254, 249, 0.3);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active::after {
+    background: var(--ivory);
+}
+
+@media (min-width: 1024px) {
     .hero-campaigns-controls {
-        top: calc(clamp(210px, 56vw, 380px) - 56px);
-        right: 12px;
+        top: auto;
+        bottom: 18px;
+        right: 18px;
         left: auto;
-        width: auto;
-        margin-left: 0;
-        padding: 2px 4px;
-        gap: 0;
-        transform: none;
-        border-radius: 999px;
-        background: rgba(8, 61, 51, 0.62);
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
-    }
-
-    .hero-campaigns-controls button {
-        width: 28px;
-        height: 28px;
-        color: rgba(255, 254, 249, 0.88);
-    }
-
-    .hero-campaigns-controls button:hover {
-        background: rgba(255, 254, 249, 0.14);
-        color: var(--ivory);
-    }
-
-    .hero-campaigns-pause {
-        margin-left: 0;
-    }
-
-    .hero-campaigns-dots .swiper-pagination-bullet {
-        background: rgba(255, 254, 249, 0.45);
-    }
-
-    .hero-campaigns-dots .swiper-pagination-bullet-active {
-        width: 28px;
-        background: rgba(255, 254, 249, 0.3);
-    }
-
-    .hero-campaigns-dots .swiper-pagination-bullet-active::after {
-        background: var(--ivory);
     }
 }
