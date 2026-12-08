@@ -6,7 +6,8 @@
    itself for anyone who has asked their device for less motion.
 
    A slide's fields, all optional:
-     kind     "poster" (the item's poster, shown whole) or "giftaid" (the £5 and £1.25 picture from the masjid's TV).
+     kind     "poster" (the item's poster, shown whole), "giftaid" (the £5 and £1.25 picture from the masjid's TV) or
+              "envelope" (an envelope from HMRC, holding tax you've already paid, to Ghousia Masjid).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
      order    lower comes first (default 50).
      eyebrow  the small line above the title (default: the item's label, "Coming up").
@@ -30,6 +31,20 @@
     const PLAY_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 
     function picture(item, kind) {
+        if (kind === 'envelope') {
+            // Decorative: the words beside it say the same.
+            return `
+                        <figure class="hero-photo hero-visual hero-visual--envelope" aria-hidden="true">
+                            <div class="hero-photo-frame">
+                                <div class="hc-env">
+                                    <svg class="hc-env-flap" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 0 L50 30 L100 0"/></svg>
+                                    <div class="hc-env-from"><span class="hc-env-label">From</span><span class="hc-env-sender">HMRC</span><span class="hc-env-contents">Tax you’ve already paid</span></div>
+                                    <div class="hc-env-stamp"><span class="hc-env-stamp-value">25p</span><span class="hc-env-stamp-note">per £1</span></div>
+                                    <div class="hc-env-address"><span class="hc-env-label">To</span><span class="hc-env-new">Ghousia Masjid</span></div>
+                                </div>
+                            </div>
+                        </figure>`;
+        }
         if (kind === 'giftaid') {
             // Decorative: the words beside it say the same.
             return `
@@ -57,7 +72,7 @@
     function slideHtml(item) {
         const s = item.slide || {};
         const kind = s.kind || (item.poster && item.poster.url ? 'poster' : '');
-        if (!['poster', 'giftaid'].includes(kind)) return '';
+        if (!['poster', 'giftaid', 'envelope'].includes(kind)) return '';
         const eyebrow = s.eyebrow ?? (item.label || 'Coming up');
         const title = s.title ?? item.title;
         const meta = s.meta ?? (item.line || item.when || '');

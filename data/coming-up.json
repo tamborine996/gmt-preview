@@ -32,12 +32,12 @@
       "link": "giftaid.html",
       "link_label": "Sign up",
       "slide": {
-        "kind": "giftaid",
+        "kind": "envelope",
         "order": 1,
         "eyebrow": "Gift Aid drive before Ramadan",
-        "title": "Send tax you’ve already paid to the masjid",
+        "title": "If you pay UK tax, part of it can come to the masjid",
         "meta": "",
-        "text": "For every £1 you give, HMRC passes 25p of the tax you’ve already paid to the masjid. It costs you nothing extra. UK taxpayers: sign up once with a £1 gift from the card or phone you give with.",
+        "text": "For every £1 you give, HMRC sends the masjid 25p from the tax you’ve already paid. It’s the government’s own scheme, and it costs you nothing extra.",
         "button": { "label": "Sign up for Gift Aid", "url": "giftaid.html" }
       },
       "show_from": "2026-12-06",
