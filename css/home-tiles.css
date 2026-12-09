@@ -1,74 +1,59 @@
-/* Homepage campaign tiles (9 December 2026): a still row right under the gold strip, one tile per campaign
-   (js/home-tiles.js). The house card: square corners, a 2px gold top rule, a soft shadow, no lift on hover; the icon
-   tile is the offer icons' (gold line art on deep emerald, a gold keyline). Phones: the tiles stack; laptops: side by side. */
+/* Campaigns on the masjid photograph (9 December 2026): a frosted panel laid on the welcome photograph, one row per
+   campaign (js/home-tiles.js). Light frost by default; dark green frost with .hero-frost--dark (?look=dark). Nothing
+   moves. Phones: across the lower part of a taller photograph, clear of the sign and of the diagonal. Laptops: the
+   photograph's lower right corner. */
 
-.home-tiles {
-    padding: 16px 0 18px;
-    background: var(--cream);
-}
-
-/* The welcome keeps sitting close under the banner's band, as it did when it followed the prayer banner directly. */
-.home-tiles + .hero-combined {
-    margin-top: 0;
-}
-
-.home-tiles-grid {
+.hero-frost {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    right: 14px;
+    bottom: calc(var(--hero-slant-m, 34px) + 12px);
     display: grid;
-    gap: 10px;
-}
-
-.home-tile {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 14px;
-    padding: 12px;
+    padding: 2px 14px;
     border-top: 2px solid var(--gold);
-    background: #FFFFFF;
-    box-shadow: 0 10px 24px -16px rgba(8, 61, 51, 0.5);
+    background: rgba(251, 247, 238, 0.76);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
+    box-shadow: 0 18px 40px -18px rgba(8, 25, 20, 0.6);
+}
+
+.hero-frost-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
     color: var(--emerald-deep);
     text-decoration: none;
 }
 
-.home-tile:hover {
+.hero-frost-row + .hero-frost-row {
+    border-top: 1px solid rgba(8, 61, 51, 0.16);
+}
+
+.hero-frost-row:hover {
     text-decoration: none;
 }
 
-.home-tile:hover .home-tile-title {
+.hero-frost-row:hover .hero-frost-title {
     color: var(--emerald);
 }
 
-.home-tile:focus-visible {
+.hero-frost-row:focus-visible {
     outline: 2px solid var(--gold);
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
-.home-tile-icon {
-    --icon-knock: var(--emerald-deep);
-    --icon-stroke: 2.4;
+.hero-frost-words {
     display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    background: var(--emerald-deep);
-    box-shadow: inset 0 0 0 4px var(--emerald-deep), inset 0 0 0 5px rgba(196, 169, 98, 0.55);
-    color: var(--gold);
-}
-
-.home-tile-icon svg {
-    width: 42px;
-    height: 42px;
-}
-
-.home-tile-words {
-    display: grid;
-    gap: 3px;
+    gap: 2px;
     min-width: 0;
 }
 
-.home-tile-label {
+.hero-frost-label {
     font-family: var(--font-body);
-    font-size: 11.5px;
+    font-size: 10.5px;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.16em;
@@ -76,65 +61,82 @@
     color: #6F5B26;
 }
 
-.home-tile-title {
+.hero-frost-title {
     font-family: var(--font-display);
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 500;
-    line-height: 1.18;
-    color: var(--emerald-deep);
-    text-wrap: balance;
+    line-height: 1.2;
 }
 
-.home-tile-line {
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.35;
-    color: #4F625C;
-}
-
-.home-tile-go {
+.hero-frost-go {
     display: grid;
     place-items: center;
-    color: var(--emerald);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--emerald-deep);
+    color: var(--ivory);
     transition: transform 0.2s ease;
 }
 
-.home-tile:hover .home-tile-go {
-    transform: translateX(3px);
+.hero-frost-row:hover .hero-frost-go {
+    transform: translateX(2px);
 }
 
-@media (min-width: 900px) {
-    .home-tiles {
-        padding: 26px 0 28px;
+/* The dark green frost (?look=dark). */
+.hero-frost--dark {
+    border-top-color: var(--gold-bright);
+    background: rgba(8, 61, 51, 0.6);
+}
+
+.hero-frost--dark .hero-frost-row {
+    color: var(--ivory);
+}
+
+.hero-frost--dark .hero-frost-row + .hero-frost-row {
+    border-top-color: rgba(251, 247, 238, 0.2);
+}
+
+.hero-frost--dark .hero-frost-label {
+    color: var(--gold-bright);
+}
+
+.hero-frost--dark .hero-frost-go {
+    background: var(--gold-bright);
+    color: var(--emerald-deep);
+}
+
+.hero-frost--dark .hero-frost-row:hover .hero-frost-title {
+    color: var(--gold-bright);
+}
+
+/* Phones and tablets: a taller photograph, so the panel leaves the sign at the top clear. */
+@media (max-width: 1023.98px) {
+    .hero-photo.has-frost {
+        height: clamp(330px, 92vw, 470px);
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-frost {
+        left: auto;
+        right: 32px;
+        bottom: 32px;
+        width: min(410px, 70%);
+        padding: 4px 20px;
     }
 
-    .home-tiles-grid {
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 18px;
+    .hero-frost-label {
+        font-size: 11px;
     }
 
-    .home-tile {
-        padding: 16px 18px 16px 16px;
-        gap: 18px;
-    }
-
-    .home-tile-icon {
-        width: 72px;
-        height: 72px;
-    }
-
-    .home-tile-icon svg {
-        width: 50px;
-        height: 50px;
-    }
-
-    .home-tile-title {
-        font-size: 22px;
+    .hero-frost-title {
+        font-size: 20px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-tile-go {
+    .hero-frost-go {
         transition: none;
     }
 }

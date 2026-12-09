@@ -1,18 +1,16 @@
-/* Homepage campaign tiles (9 December 2026). Items in data/coming-up.json that carry a "tile" show here: a still row
-   right under the gold strip, one tile per campaign (the Gift Aid drive, the course), each a link to the campaign's
-   own page. js/coming-up.js hands them over (window.comingUpTiles, the comingup:tiles event) and keeps them out of the
-   strip. Nothing moves. With no current tiles the section stays hidden.
-   A tile's fields: order (lower comes first), icon ("giftaid" or "course": symbols in images/icons/tile-icons.svg),
-   label (the small line above the title), title, line (the line under it), url (where it goes). */
+/* Campaigns on the masjid photograph (9 December 2026). Items in data/coming-up.json that carry a "tile" show as a
+   frosted panel laid on the welcome photograph: one row per campaign (the Gift Aid drive, the course), each a link to
+   the campaign's own page. Nothing moves. js/coming-up.js hands them over (window.comingUpTiles, the comingup:tiles
+   event) and keeps them out of the gold strip. With no current campaigns the photograph shows on its own.
+   ?look=dark on the address gives the dark green frost instead of the light one (for comparing on staging).
+   A tile's fields: order (lower comes first), label (the small line above the title), title, url (where it goes). */
 (() => {
     'use strict';
 
-    const section = document.getElementById('home-tiles');
-    if (!section) return;
-    const grid = section.querySelector('.home-tiles-grid');
+    const photo = document.querySelector('.hero-slide--welcome .hero-photo');
+    if (!photo) return;
     const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-    const ICONS = new Set(['giftaid', 'course']);
-    const CHEVRON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    const CHEVRON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
     let shown = false;
     function render(items) {
@@ -22,17 +20,20 @@
         const tiles = (items || []).map(item => item.tile && { ...item.tile, id: item.id })
             .filter(tile => tile && tile.title && tile.url).sort((a, b) => order(a) - order(b));
         if (!tiles.length) return;
-        grid.innerHTML = tiles.map(tile => `
-            <a class="home-tile" href="${escape(tile.url)}" data-id="${escape(tile.id)}">
-                ${ICONS.has(tile.icon) ? `<span class="home-tile-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="images/icons/tile-icons.svg#tile-${tile.icon}"/></svg></span>` : ''}
-                <span class="home-tile-words">
-                    ${tile.label ? `<span class="home-tile-label">${escape(tile.label)}</span>` : ''}
-                    <span class="home-tile-title">${escape(tile.title)}</span>
-                    ${tile.line ? `<span class="home-tile-line">${escape(tile.line)}</span>` : ''}
+        const dark = new URLSearchParams(window.location.search).get('look') === 'dark';
+        const panel = document.createElement('nav');
+        panel.className = dark ? 'hero-frost hero-frost--dark' : 'hero-frost';
+        panel.setAttribute('aria-label', 'Highlights');
+        panel.innerHTML = tiles.map(tile => `
+            <a class="hero-frost-row" href="${escape(tile.url)}" data-id="${escape(tile.id)}">
+                <span class="hero-frost-words">
+                    ${tile.label ? `<span class="hero-frost-label">${escape(tile.label)}</span>` : ''}
+                    <span class="hero-frost-title">${escape(tile.title)}</span>
                 </span>
-                <span class="home-tile-go">${CHEVRON}</span>
+                <span class="hero-frost-go">${CHEVRON}</span>
             </a>`).join('');
-        section.hidden = false;
+        photo.appendChild(panel);
+        photo.classList.add('has-frost');
     }
 
     // js/coming-up.js loads separately; take its list whether it arrived before this script or arrives after.
