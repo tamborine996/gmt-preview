@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<title>Gift Aid film · for review · Greenwich Madina Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Source+Sans+3:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500&display=swap">
+<style>
+:root {
+  --emerald-deep: #083D33; --emerald: #0D5C4D; --gold: #C4A962; --gold-ink: #6F5B26; --cream: #FAF6F0; --ivory: #FFFEF9;
+  --text: #22312D; --muted: #55655F;
+  --font-display: 'Bodoni Moda', Didot, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--text); font: 400 1.0625rem/1.55 var(--font-body); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px max(20px, env(safe-area-inset-right, 0px)) 40px max(20px, env(safe-area-inset-left, 0px)); }
+header.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; color: var(--emerald-deep); }
+header.brand img { width: 44px; height: 44px; }
+header.brand b { display: block; font: 500 1.1rem/1.15 var(--font-display); }
+header.brand small { display: block; margin-top: 3px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--emerald); }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+h1 { margin: 0 0 12px; font: 400 clamp(2rem, 7vw, 2.8rem)/1.08 var(--font-display); color: var(--emerald-deep); text-wrap: balance; }
+.lede { margin: 0 0 26px; max-width: 34rem; color: var(--muted); }
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 3.5vw, 26px); margin: 0 0 34px; }
+.film { display: grid; gap: 4px; color: var(--emerald-deep); text-decoration: none; }
+.cover { position: relative; display: block; overflow: hidden; background: var(--emerald-deep); box-shadow: 0 18px 34px -22px rgba(8, 61, 51, 0.7); }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; transition: transform 0.4s ease; }
+.play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 254, 249, 0.92); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+.play svg { width: 24px; height: 24px; margin-left: 3px; fill: var(--emerald-deep); }
+.film:hover .cover img { transform: scale(1.03); }
+.film:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.name { margin-top: 8px; font: 500 1.35rem/1.2 var(--font-display); }
+.name[lang="ur"] { font-family: 'Noto Naskh Arabic', var(--font-display); font-size: 1.4rem; text-align: right; }
+.meta { font-size: 0.9rem; color: var(--muted); }
+.film:has(.name[lang="ur"]) .meta { text-align: right; }
+h2 { margin: 0 0 10px; font: 500 1.35rem/1.2 var(--font-display); color: var(--emerald-deep); }
+.ask { margin: 0 0 26px; padding: 18px 20px; background: var(--ivory); border-top: 2px solid var(--gold); box-shadow: 0 10px 24px -18px rgba(8, 61, 51, 0.5); }
+.ask ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; }
+.notes { margin: 0 0 30px; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.95rem; }
+.notes li { padding-left: 16px; position: relative; }
+.notes li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+footer { padding-top: 16px; border-top: 1px solid rgba(8, 61, 51, 0.14); font-size: 0.85rem; color: var(--muted); }
+footer p { margin: 0 0 4px; }
+@media (prefers-reduced-motion: reduce) { .cover img { transition: none; } .film:hover .cover img { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <img src="../images/gemini-logo-final.png" alt="">
+    <span><b>Greenwich Madina Trust</b><small>Ghousia Masjid</small></span>
+  </header>
+  <main>
+    <p class="eyebrow">For review · draft</p>
+    <h1>Gift Aid film</h1>
+    <p class="lede">A short film asking people who give at Ghousia Masjid, and pay tax in the UK, to sign up for Gift Aid. It is in English and in Urdu. Please watch one or both, then send your comments to the person who shared this link with you.</p>
+    <div class="films">
+      <a class="film" href="gift-aid-film-en.html">
+        <span class="cover">
+          <img src="cover-en.jpg" width="360" height="640" alt="" loading="eager">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+        </span>
+        <span class="name">English</span>
+        <span class="meta">1 min 55 s</span>
+      </a>
+      <a class="film" href="gift-aid-film-ur.html">
+        <span class="cover">
+          <img src="cover-ur.jpg" width="360" height="640" alt="" loading="eager">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+        </span>
+        <span class="name" lang="ur" dir="rtl">اردو</span>
+        <span class="meta">Urdu · 2 min 7 s · Draft voice</span>
+      </a>
+    </div>
+    <section class="ask">
+      <h2>What we would like to know</h2>
+      <ol>
+        <li>Is anything unclear, wrong or likely to put someone off?</li>
+        <li>Would it persuade someone who gives by card to sign up?</li>
+        <li>Urdu: are the words right, both spoken and on screen?</li>
+      </ol>
+    </section>
+    <ul class="notes">
+      <li>Tap a film, then tap Play. Turn your sound on.</li>
+      <li>These are drafts. The voices are computer-generated, and the Urdu voice will be recorded again.</li>
+      <li>The names and address shown in the film are made up.</li>
+    </ul>
+  </main>
+  <footer>
+    <p>Greenwich Madina Trust, Ghousia Masjid · Registered charity 1129277</p>
+    <p>Draft for review: please don't forward it yet.</p>
+  </footer>
+</div>
+</body>
+</html>
