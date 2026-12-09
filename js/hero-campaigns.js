@@ -2,8 +2,9 @@
    The welcome is always the first slide, as before. After it come the campaigns and events in data/coming-up.json
    that carry a "slide" (js/coming-up.js hands them over, and keeps them out of the gold strip), in their "order".
    Swiper 11.2.10 does the sliding. With nothing current, without Swiper or without JavaScript, the welcome shows alone.
-   Every slide stays 6 seconds, the same for each (8 Dec 2026), and it pauses on hover, on keyboard focus and with the pause button. It never moves by
-   itself for anyone who has asked their device for less motion.
+   Nothing moves by itself (9 Dec 2026): Qasim did not want someone reading the Gift Aid slide pulled away from it. An
+   arrow on each side of the picture shows there is more; the arrows, the dots, a swipe or the keyboard's arrow keys
+   move between slides.
 
    A slide's fields, all optional:
      kind     "poster" (the item's poster, shown whole), "giftaid" (the £5 and £1.25 picture from the masjid's TV) or
@@ -12,7 +13,6 @@
               and "note", the line under the button; give it "button": false so the words carry no second button).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
      order    lower comes first (default 50).
-     delay    how long the slide stays, in milliseconds (default 6 seconds, as the welcome). Keep slides equal: uneven times show.
      eyebrow  the small line above the title (default: the item's label, "Coming up").
      title    (default: the item's title).
      meta     the line under the title (default: the item's line, or its when). "" for none.
@@ -27,11 +27,8 @@
     const wrapper = section.querySelector('.swiper-wrapper');
     const controls = section.querySelector('.hero-campaigns-controls');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DELAY = 6000;
 
     const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-    const PAUSE_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-    const PLAY_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 
     function picture(item, kind) {
         if (kind === 'giftaidtick') {
@@ -102,7 +99,7 @@
             || (item.postUrl ? { label: 'See details', url: item.postUrl } : null)
             || (item.link ? { label: item.link_label || 'Find out more', url: item.link } : null));
         return `
-                <div class="swiper-slide hero-slide hero-slide--${kind}" data-id="${escape(item.id)}"${Number.isFinite(s.delay) ? ` data-swiper-autoplay="${s.delay}"` : ''}>
+                <div class="swiper-slide hero-slide hero-slide--${kind}" data-id="${escape(item.id)}">
                     <div class="container">
                         <div class="hero-grid">
                             <div class="hero-welcome">
@@ -130,14 +127,12 @@
         wrapper.insertAdjacentHTML('beforeend', html);
 
         const count = wrapper.children.length;
-        const pauseButton = controls.querySelector('.hero-campaigns-pause');
         section.classList.add('is-slider');
         controls.hidden = false;
         const swiper = new window.Swiper(swiperEl, {
             loop: count >= 3, // two slides cannot loop; they rewind instead
             rewind: count < 3,
             speed: reduced ? 0 : 700,
-            autoplay: reduced ? false : { delay: DELAY, disableOnInteraction: false, pauseOnMouseEnter: true },
             keyboard: { enabled: true, onlyInViewport: true },
             pagination: { el: controls.querySelector('.hero-campaigns-dots'), clickable: true },
             navigation: { prevEl: controls.querySelector('.hero-campaigns-prev'), nextEl: controls.querySelector('.hero-campaigns-next') },
@@ -153,34 +148,6 @@
             },
         });
         window.heroCampaigns = swiper; // for checks in the browser
-        // The current slide's line fills while it shows (--hc-progress, 0 to 1); full when nothing is moving.
-        const progress = value => section.style.setProperty('--hc-progress', String(value));
-        if (!reduced) {
-            swiper.on('autoplayTimeLeft', (s, timeLeft, left) => progress(Math.min(1, Math.max(0, 1 - left))));
-            swiper.on('slideChange', () => progress(swiper.autoplay.running && !swiper.autoplay.paused ? 0 : 1));
-            swiper.on('autoplayStop', () => progress(1));
-        }
-
-        if (reduced) {
-            pauseButton.hidden = true; // nothing moves by itself, so there is nothing to pause
-            return;
-        }
-        let paused = false;
-        const show = () => {
-            pauseButton.innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
-            pauseButton.setAttribute('aria-label', paused ? 'Play the slides' : 'Pause the slides');
-        };
-        pauseButton.addEventListener('click', () => {
-            paused = !paused;
-            if (paused) swiper.autoplay.stop();
-            else swiper.autoplay.start();
-            show();
-        });
-        // Keyboard users get a still slide while they are inside it; a mouse click on the arrows does not stop it.
-        const keyboardFocus = target => { try { return target.matches(':focus-visible'); } catch { return true; } };
-        section.addEventListener('focusin', event => { if (!paused && keyboardFocus(event.target)) swiper.autoplay.stop(); });
-        section.addEventListener('focusout', event => { if (!paused && !section.contains(event.relatedTarget)) swiper.autoplay.start(); });
-        show();
     }
 
     // js/coming-up.js loads separately; take its list whether it arrived before this script or arrives after.
