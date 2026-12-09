@@ -254,11 +254,7 @@
             const slides = ordered.filter(item => item.slide).map(item => ({ ...item, postUrl: hasPost(item) ? postUrl(item) : '' }));
             window.comingUpSlides = slides;
             document.dispatchEvent(new CustomEvent('comingup:slides', { detail: slides }));
-            // Items with a "tile" are the homepage's campaign tiles (js/home-tiles.js, 9 Dec 2026): not in the strip either.
-            const tiles = ordered.filter(item => item.tile);
-            window.comingUpTiles = tiles;
-            document.dispatchEvent(new CustomEvent('comingup:tiles', { detail: tiles }));
-            renderStrip(ordered.filter(item => !item.slide && !item.tile));
+            renderStrip(ordered.filter(item => !item.slide));
             renderPage(ordered);
         });
 })();
