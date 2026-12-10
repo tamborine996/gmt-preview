@@ -45,32 +45,25 @@
       "hide_from": "2027-02-09"
     },
     {
-      "id": "fard-ayn-course-2027",
-      "label": "Coming up",
-      "kind": "Course",
-      "title": "Fard ‘Ayn Islamic Studies",
-      "link": "course.html",
+      "id": "islamic-fundamentals-2027",
+      "title": "Islamic Fundamentals",
+      "link": "/course",
       "slide": {
-        "kind": "facts",
+        "kind": "poster",
         "order": 2,
-        "tab": "New course",
-        "eyebrow": "New course",
-        "title": "Fard ‘Ayn Islamic Studies",
-        "meta": "Belief, worship and living it today",
-        "text": "The essential knowledge to practise the religion. More than the rules of worship: the beliefs behind them, and clear answers for the modern world.",
-        "button": { "label": "Find out more", "url": "course.html" },
-        "picture": {
-          "kicker": "Two qualified teachers",
-          "title": "Fard ‘Ayn",
-          "facts": [
-            { "value": "6", "label": "subjects" },
-            { "value": "2", "label": "Saturdays a month" },
-            { "value": "12", "label": "months" }
-          ]
+        "tab": "Islamic Fundamentals",
+        "eyebrow": "Enrolment open",
+        "title": "Islamic Fundamentals",
+        "meta": "Starts 9 January 2027 · Every fortnight",
+        "text": "Essential Islamic knowledge at Ghousia Masjid. £20 per month; enrolment necessary.",
+        "button": { "label": "View course and enrol", "url": "/course" },
+        "poster": {
+          "url": "images/course/islamic-fundamentals-2027.jpg",
+          "alt": "Islamic Fundamentals: learn, understand, practise. Taught by Mawlana Muhammad Irfan Naqshbandi and Mawlana Haroon Raza. Starts 9 January 2027, every fortnight. Enrolment necessary; £20 per month. Ghousia Masjid, 56 Camrose Street, London SE2 0JA. View course details and enrol.",
+          "link": "/course"
         }
       },
-      "show_from": "2026-12-08",
-      "hide_from": "2027-04-01"
+      "show_from": "2026-12-09"
     },
     {
       "id": "monthly-gyarwee-2026-11",
