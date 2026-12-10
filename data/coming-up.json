@@ -49,7 +49,7 @@
       "title": "Islamic Fundamentals",
       "link": "/course",
       "slide": {
-        "kind": "facts",
+        "kind": "course",
         "order": 2,
         "tab": "Islamic Fundamentals",
         "eyebrow": "Enrolment open",
@@ -57,14 +57,11 @@
         "meta": "Starts 9 January 2027 · Every fortnight",
         "text": "Essential Islamic knowledge at Ghousia Masjid. £20 per month; enrolment necessary.",
         "button": { "label": "View course and enrol", "url": "/course" },
-        "picture": {
-          "kicker": "Two qualified teachers",
-          "title": "Learn. Understand. Practise.",
-          "facts": [
-            { "value": "9 Jan", "label": "first class" },
-            { "value": "6", "label": "subjects" },
-            { "value": "£20", "label": "a month" }
-          ]
+        "panel": {
+          "title": ["Islamic", "Fundamentals"],
+          "tagline": "Learn · Understand · Practise",
+          "subjects": ["Fiqh", "Hadith", "Practices & beliefs", "‘Aqeedah", "Tazkiyah", "Seerah"],
+          "teachers": "Taught by Mawlana Muhammad Irfan Naqshbandi and Mawlana Haroon Raza"
         },
         "poster": {
           "url": "images/course/islamic-fundamentals-2027.jpg",

@@ -12,6 +12,8 @@
               "envelope" (an envelope from HMRC, holding tax you've already paid, to Ghousia Masjid) or "giftaidtick"
               (tick Gift Aid and the gold £1.25 joins the £5, with the sign-up button in the picture: "cta" { "label", "url" }
               and "note", the line under the button; give it "button": false so the words carry no second button).
+              "course" (10 Dec 2026): a course poster's look made for the screen (its arch, title and subject
+              tabs), from "panel": { "title": [two lines], "tagline", "subjects": [...], "teachers" }.
               "facts" (9 Dec 2026): a few big numbers with their words on the ivory panel, from "picture":
               { "kicker", "title", "facts": [{ "value", "label" }] } (up to four facts).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
@@ -80,6 +82,35 @@
                             </div>
                         </figure>`;
         }
+        if (kind === 'course') {
+            // The course panel (10 Dec 2026): the course poster's own look made for the screen: its green arch with the
+            // GMT medallion, its gold-and-white title, its subject tabs either side and its teachers, readable on a phone,
+            // without the poster's small print or QR code. "See the poster" opens the poster itself.
+            const p = (item.slide && item.slide.panel) || {};
+            const [first = item.title, second = ''] = p.title || [];
+            const subjects = p.subjects || [];
+            const half = Math.ceil(subjects.length / 2);
+            const tabs = list => list.map(subject => `<li>${escape(subject)}</li>`).join('');
+            return `
+                        <figure class="hero-photo hero-visual hero-visual--course">
+                            <div class="hero-photo-frame">
+                                <div class="hcv">
+                                    <svg class="hcv-sprig hcv-sprig--l" viewBox="0 0 140 100" aria-hidden="true"><path d="M-4 4C28 6 54 18 74 38S104 70 120 74" fill="none" stroke="#4FA878" stroke-width="1.6" stroke-linecap="round"/><g fill="#4FA878"><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(14 6) rotate(-26)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(30 10) rotate(38)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(48 22) rotate(-16)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(62 33) rotate(60)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(86 53) rotate(2)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(98 64) rotate(64)"/></g><g transform="translate(121 75)"><g fill="#FFFDF6"><ellipse cy="-6" rx="3.4" ry="6"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.3" fill="#E9C463"/></g><g transform="translate(77 41) scale(0.72)"><g fill="#FFFDF6"><ellipse cy="-6" rx="3.4" ry="6"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.3" fill="#E9C463"/></g><g transform="translate(40 15) scale(0.55)"><g fill="#FFFDF6"><ellipse cy="-6" rx="3.4" ry="6"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.3" fill="#E9C463"/></g></svg>
+                                    <svg class="hcv-sprig hcv-sprig--r" viewBox="0 0 140 100" aria-hidden="true"><path d="M-4 4C28 6 54 18 74 38S104 70 120 74" fill="none" stroke="#4FA878" stroke-width="1.6" stroke-linecap="round"/><g fill="#4FA878"><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(14 6) rotate(-26)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(30 10) rotate(38)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(48 22) rotate(-16)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(62 33) rotate(60)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(86 53) rotate(2)"/><path d="M0 0C6-5 15-5 20 0C15 5 6 5 0 0Z" transform="translate(98 64) rotate(64)"/></g><g transform="translate(121 75)"><g fill="#FFFDF6"><ellipse cy="-6" rx="3.4" ry="6"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.3" fill="#E9C463"/></g><g transform="translate(77 41) scale(0.72)"><g fill="#FFFDF6"><ellipse cy="-6" rx="3.4" ry="6"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.3" fill="#E9C463"/></g><g transform="translate(40 15) scale(0.55)"><g fill="#FFFDF6"><ellipse cy="-6" rx="3.4" ry="6"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.3" fill="#E9C463"/></g></svg>
+                                    ${subjects.length ? `<ul class="hcv-tabs hcv-tabs--l" aria-label="Subjects">${tabs(subjects.slice(0, half))}</ul>` : ''}
+                                    <div class="hcv-arch">
+                                        <svg class="hcv-arch-line" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M6 300V126A126 126 0 0 1 100 6A126 126 0 0 1 194 126V300"/><path class="hcv-arch-inner" d="M15 300V129A117 117 0 0 1 100 17A117 117 0 0 1 185 129V300"/></svg>
+                                        <span class="hcv-medal" aria-hidden="true"><img src="images/gemini-logo-final.png" alt=""></span>
+                                        <p class="hcv-title"><span class="hcv-title-1">${escape(first)}</span>${second ? `<span class="hcv-title-2">${escape(second)}</span>` : ''}</p>
+                                        ${p.tagline ? `<p class="hcv-tagline">${escape(p.tagline)}</p>` : ''}
+                                        ${p.teachers ? `<p class="hcv-teachers">${escape(p.teachers)}</p>` : ''}
+                                        <svg class="hcv-rehal" viewBox="0 0 120 72" aria-hidden="true"><path d="M33 47L87 69M87 47L33 69" stroke="#E2BE63" stroke-width="3.2" stroke-linecap="round"/><path d="M60 30C48 21 31 19 12 23V41C31 37 48 39 60 48C72 39 89 37 108 41V23C89 19 72 21 60 30Z" fill="rgba(3,30,20,0.55)" stroke="#E2BE63" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 30V48" stroke="#E2BE63" stroke-width="1.6"/><path d="M20 28C32 26 45 27 54 33M20 33.500C32 31.500 45 32.500 54 38.500M100 28C88 26 75 27 66 33M100 33.500C88 31.500 75 32.500 66 38.500" fill="none" stroke="#E2BE63" stroke-opacity="0.55" stroke-width="1.1"/></svg>
+                                    </div>
+                                    ${subjects.length > half ? `<ul class="hcv-tabs hcv-tabs--r" aria-label="More subjects">${tabs(subjects.slice(half))}</ul>` : ''}
+                                </div>
+                            </div>
+                        </figure>`;
+        }
         if (kind === 'facts') {
             // A few big numbers with their words (9 Dec 2026), on the ivory panel; first used for the course.
             const p = (item.slide && item.slide.picture) || {};
@@ -111,7 +142,7 @@
     function slideHtml(item) {
         const s = item.slide || {};
         const kind = s.kind || (item.poster && item.poster.url ? 'poster' : '');
-        if (!['poster', 'giftaid', 'envelope', 'giftaidtick', 'facts'].includes(kind)) return '';
+        if (!['poster', 'giftaid', 'envelope', 'giftaidtick', 'facts', 'course'].includes(kind)) return '';
         const eyebrow = s.eyebrow ?? (item.label || 'Coming up');
         const tab = s.tab || s.eyebrow || item.title; // its label at the foot of the picture
         const title = s.title ?? item.title;
