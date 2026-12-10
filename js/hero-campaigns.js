@@ -103,6 +103,7 @@
                                         <span class="hcv-medal" aria-hidden="true"><img src="images/gemini-logo-final.png" alt=""></span>
                                         <p class="hcv-title"><span class="hcv-title-1">${escape(first)}</span>${second ? `<span class="hcv-title-2">${escape(second)}</span>` : ''}</p>
                                         ${p.tagline ? `<p class="hcv-tagline">${escape(p.tagline)}</p>` : ''}
+                                        ${subjects.length ? `<p class="hcv-chips">${[subjects.slice(0, half), subjects.slice(half)].map(row => `<span class="hcv-chip-row">${row.map(subject => `<span class="hcv-chip">${escape(subject)}</span>`).join('')}</span>`).join('')}</p>` : ''}
                                         ${p.teachers ? `<p class="hcv-teachers">${escape(p.teachers)}</p>` : ''}
                                         <svg class="hcv-rehal" viewBox="0 0 120 72" aria-hidden="true"><path d="M33 47L87 69M87 47L33 69" stroke="#E2BE63" stroke-width="3.2" stroke-linecap="round"/><path d="M60 30C48 21 31 19 12 23V41C31 37 48 39 60 48C72 39 89 37 108 41V23C89 19 72 21 60 30Z" fill="rgba(3,30,20,0.55)" stroke="#E2BE63" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 30V48" stroke="#E2BE63" stroke-width="1.6"/><path d="M20 28C32 26 45 27 54 33M20 33.500C32 31.500 45 32.500 54 38.500M100 28C88 26 75 27 66 33M100 33.500C88 31.500 75 32.500 66 38.500" fill="none" stroke="#E2BE63" stroke-opacity="0.55" stroke-width="1.1"/></svg>
                                     </div>

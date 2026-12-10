@@ -1523,3 +1523,59 @@
         letter-spacing: 0.2em;
     }
 }
+
+/* ---------- The course panel's subjects on phones (10 December 2026) ----------
+   Qasim wanted the subjects on phones too. Under the title, inside the arch: two rows of small tabs, grouped as on
+   the poster. Shown only where the tabs either side are not (phones), so the subjects are read out once. */
+.hcv-chips {
+    display: none;
+}
+
+@media (max-width: 699.98px) {
+    .hcv-tagline {
+        display: none;
+    }
+
+    .hcv-chips {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        margin: 4px 0 0;
+    }
+
+    .hcv-chip-row {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .hcv-chip {
+        padding: 1.5px 7px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F3EAD1 100%);
+        box-shadow: 0 0 0 1.5px #D9B25A, 0 2px 5px rgba(0, 0, 0, 0.3);
+        color: #0B5135;
+        font-family: 'Oswald', 'Arial Narrow', sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    /* Room for the two rows: a smaller medallion and title. */
+    .hcv-medal {
+        width: 20px;
+        height: 20px;
+    }
+
+    .hcv-title-1 {
+        font-size: clamp(31px, 9vw, 40px);
+    }
+
+    .hcv-title-2 {
+        font-size: clamp(18.5px, 5.4vw, 24px);
+    }
+}
