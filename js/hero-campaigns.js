@@ -16,6 +16,8 @@
               { "kicker", "title", "facts": [{ "value", "label" }] } (up to four facts).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
      poster   optional slide-only { "url", "alt", "link" }; keeps its details destination on the existing course page.
+              With any kind but "poster", the slide gets a "See the poster" button that opens it whole in the
+              picture viewer (10 Dec 2026): a print poster drawn inside the slide is too small to read on a phone.
      order    lower comes first (default 50).
      tab      its label at the foot of the picture (default: its eyebrow, else the item's title). Keep it short.
      eyebrow  the small line above the title (default: the item's label, "Coming up").
@@ -119,6 +121,7 @@
         // picture can be the same size (8 Dec 2026).
         const cta = kind === 'giftaidtick' ? (s.cta || { label: 'Sign up for Gift Aid', url: 'giftaid.html' }) : null;
         const note = kind === 'giftaidtick' && s.note ? s.note : '';
+        const seePoster = kind !== 'poster' && s.poster && s.poster.url ? s.poster : null;
         const button = cta || (s.button === false ? null : s.button
             || (item.postUrl ? { label: 'See details', url: item.postUrl } : null)
             || (item.link ? { label: item.link_label || 'Find out more', url: item.link } : null));
@@ -131,7 +134,7 @@
                                 <h2 class="welcome-title">${escape(title)}</h2>
                                 ${meta ? `<p class="welcome-mosque-name">${escape(meta)}</p>` : ''}
                                 ${text ? `<p class="welcome-subtitle">${escape(text)}</p>` : ''}
-                                ${button ? `<div class="welcome-buttons"><a href="${escape(button.url)}" class="btn btn-primary">${escape(button.label)}</a></div>` : ''}
+                                ${button || seePoster ? `<div class="welcome-buttons${seePoster ? ' welcome-buttons--stack' : ''}">${button ? `<a href="${escape(button.url)}" class="btn btn-primary">${escape(button.label)}</a>` : ''}${seePoster ? `<button type="button" class="btn btn-outline hero-see-poster" data-src="${escape(seePoster.url)}" data-alt="${escape(seePoster.alt || item.title)}">See the poster</button>` : ''}</div>` : ''}
                                 ${note ? `<p class="welcome-note">${escape(note)}</p>` : ''}
                             </div>${picture(item, kind)}
                         </div>
@@ -175,6 +178,25 @@
             },
         });
         window.heroCampaigns = swiper; // for checks in the browser
+
+        // "See the poster" (10 Dec 2026): the slide shows the course at a glance in the site's own style; its poster,
+        // made for print and WhatsApp, opens whole in the picture viewer, where it can be read and zoomed.
+        wrapper.addEventListener('click', event => {
+            const opener = event.target.closest('.hero-see-poster');
+            if (!opener) return;
+            const slide = opener.closest('.hero-slide');
+            const main = slide && slide.querySelector('.welcome-buttons .btn-primary');
+            const picture = {
+                src: opener.dataset.src,
+                alt: opener.dataset.alt,
+                kind: 'Poster',
+                title: slide ? slide.querySelector('.welcome-title')?.textContent || '' : '',
+                lines: [slide ? slide.querySelector('.welcome-mosque-name')?.textContent : ''].filter(Boolean),
+                actions: main ? [{ label: main.textContent, href: main.getAttribute('href'), primary: true }] : [],
+            };
+            if (window.GMTViewer && typeof window.GMTViewer.open === 'function') window.GMTViewer.open(picture);
+            else window.location.href = picture.src;
+        });
 
         // A label for each slide at the foot of the picture (9 Dec 2026): it says what is on the other slides, not just
         // that there are more, and takes you straight there.

@@ -1220,3 +1220,22 @@
         font-size: 0.7rem;
     }
 }
+
+/* ---------- A slide with "See the poster" (10 December 2026) ----------
+   On phones, where the hero's buttons share a row (hero-two-column.css, 480px and under), its two buttons stack,
+   full width, so neither label wraps. js/hero-campaigns.js adds the class. The poster opener is a <button>, so it
+   takes the line height of the link beside it, and the two are the same height. */
+.hero-two-column.hero-campaigns .hero-see-poster {
+    line-height: inherit;
+}
+
+@media (max-width: 480px) {
+    .hero-two-column.hero-campaigns .welcome-buttons--stack {
+        flex-direction: column;
+    }
+
+    .hero-two-column.hero-campaigns .welcome-buttons--stack .btn {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
